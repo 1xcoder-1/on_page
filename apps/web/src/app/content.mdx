@@ -1,0 +1,77 @@
+import { HowItSaves } from "@/components/how-it-saves";
+import { WhatItEdits } from "@/components/what-it-edits";
+import { WhereItRuns } from "@/components/where-it-runs";
+
+## Editing on the page
+
+Onpage only runs while you write. It edits the MDX files that `@next/mdx` turns into pages, so nothing changes in production.
+
+Press Alt+E to switch between reading and editing, click a block, change it, then press Ctrl+S or Esc. A block opens in place, with the page's own styles: a heading opens as a heading, a table as a table, and the cursor lands where you clicked.
+
+<div hidden />
+
+<WhatItEdits>
+## What it edits
+
+### Text
+
+Headings, paragraphs, lists, quotes and task lists.
+
+### Tables
+
+Keep the same columns as the page.
+
+### Code and images
+
+Code blocks keep their language and colors. Images can be pasted or dropped in, with a description and title.
+
+### File settings and components
+
+Edit the settings at the top of the file. Components and imports stay as written.
+</WhatItEdits>
+
+## Code and files
+
+A code block keeps its language and highlighting.
+
+```python
+numbers = [1, 2, 3, 4, 5]
+average = sum(numbers) / len(numbers)
+
+print(f"Average: {average}")
+```
+
+```js
+const numbers = [1, 2, 3, 4, 5]
+const average = numbers.reduce((a, b) => a + b, 0) / numbers.length
+
+console.log(average)
+```
+
+```bash
+pnpm dev
+```
+
+## How it saves
+
+<div hidden />
+
+<HowItSaves>
+An edit writes the block back to its `.mdx` file. The rest of the file stays exactly as it was, and blocks you did not touch are not rewritten.
+
+If the file changed in your editor while the block was open, Onpage won't save over it. It asks you to copy your text and open the block again, so neither version is lost.
+
+Undo and redo work inside the open block. The toolbar undoes and redoes edits made with Onpage, and can put every file back the way it was before the first edit.
+
+Images are saved to `public/uploads` with a name based on the image itself, so pasting the same image twice saves it once.
+</HowItSaves>
+
+<div hidden />
+
+## Where it runs
+
+<div hidden />
+
+<WhereItRuns>
+`onpage/next` starts a small local server while `next dev` runs and stops it when you stop. Onpage has no production mode: the Next config, the plugin and the component all do nothing outside development. Astro and other Vite apps use the same server through `onpage/astro` and `onpage/vite`.
+</WhereItRuns>
