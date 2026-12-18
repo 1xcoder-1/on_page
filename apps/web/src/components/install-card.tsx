@@ -6,10 +6,10 @@ import { CopyButton } from "@/components/copy-button";
 import { AGENT_PROMPT } from "@/lib/llms";
 
 const COMMANDS = {
-  bun: "bun add -d onpage",
-  npm: "npm install -D onpage",
-  pnpm: "pnpm add -D onpage",
-  yarn: "yarn add onpage -D",
+  bun: "bun add -d @onppage/onpage",
+  npm: "npm install -D @onppage/onpage",
+  pnpm: "pnpm add -D @onppage/onpage",
+  yarn: "yarn add @onppage/onpage -D",
 } as const;
 
 type Manager = keyof typeof COMMANDS;
@@ -28,7 +28,7 @@ const LINKS = [
     label: "GitHub",
   },
   {
-    href: "https://www.npmjs.com/package/onpage",
+    href: "https://www.npmjs.com/package/@onppage/onpage",
     Icon: Package,
     label: "npm",
   },

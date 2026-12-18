@@ -50,7 +50,7 @@ function astroMajor(root: string): number {
 }
 
 /**
- * Add `onpage/remark` to the project's processor, keeping every plugin it was
+ * Add `@onppage/onpage/remark` to the project's processor, keeping every plugin it was
  * given. From Astro 7 the processor owns the remark pipeline, so the top-level
  * `remarkPlugins` are already inside its options.
  */
@@ -66,7 +66,7 @@ export function mergeProcessor(
   }
   if (!isUnifiedProcessor(processor)) {
     throw new Error(
-      "onpage/astro can only extend a `markdown.processor` built with `unified()` from `@astrojs/markdown-remark`. Add `onpage/remark` to that processor, or remove `markdown.processor`."
+      "@onppage/onpage/astro can only extend a `markdown.processor` built with `unified()` from `@astrojs/markdown-remark`. Add `@onppage/onpage/remark` to that processor, or remove `markdown.processor`."
     );
   }
   return unified({

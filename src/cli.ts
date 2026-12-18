@@ -125,10 +125,10 @@ function patchRemarkConfig(
 ): InitChange {
   const full = path.join(root, file);
   const current = readFileSync(full, "utf8");
-  if (current.includes("onpage/remark")) {
-    return { action: "skipped", file, note: "Already imports onpage/remark." };
+  if (current.includes("@onppage/onpage/remark")) {
+    return { action: "skipped", file, note: "Already imports @onppage/onpage/remark." };
   }
-  const importLine = 'import remarkOnpage from "onpage/remark";\n';
+  const importLine = 'import remarkOnpage from "@onppage/onpage/remark";\n';
   let updated = importLine + current;
   if (/remarkPlugins\s*:\s*\[/.test(updated)) {
     updated = updated.replace(
@@ -142,7 +142,7 @@ function patchRemarkConfig(
   return {
     action: "updated",
     file,
-    note: "Added onpage/remark import and plugin.",
+    note: "Added @onppage/onpage/remark import and plugin.",
   };
 }
 
@@ -153,10 +153,10 @@ function patchAstroConfig(
 ): InitChange {
   const full = path.join(root, file);
   const current = readFileSync(full, "utf8");
-  if (current.includes("onpage/astro")) {
-    return { action: "skipped", file, note: "Already imports onpage/astro." };
+  if (current.includes("@onppage/onpage/astro")) {
+    return { action: "skipped", file, note: "Already imports @onppage/onpage/astro." };
   }
-  let updated = `import onpage from "onpage/astro";\n${current}`;
+  let updated = `import onpage from "@onppage/onpage/astro";\n${current}`;
   if (/integrations\s*:\s*\[/.test(updated)) {
     updated = updated.replace(
       /integrations\s*:\s*\[/,
@@ -166,7 +166,7 @@ function patchAstroConfig(
   if (!dryRun) {
     writeFileSync(full, updated);
   }
-  return { action: "updated", file, note: "Added onpage/astro integration." };
+  return { action: "updated", file, note: "Added @onppage/onpage/astro integration." };
 }
 
 function patchViteConfig(
@@ -176,17 +176,17 @@ function patchViteConfig(
 ): InitChange {
   const full = path.join(root, file);
   const current = readFileSync(full, "utf8");
-  if (current.includes("onpage/vite")) {
-    return { action: "skipped", file, note: "Already imports onpage/vite." };
+  if (current.includes("@onppage/onpage/vite")) {
+    return { action: "skipped", file, note: "Already imports @onppage/onpage/vite." };
   }
-  let updated = `import onpage from "onpage/vite";\n${current}`;
+  let updated = `import onpage from "@onppage/onpage/vite";\n${current}`;
   if (/plugins\s*:\s*\[/.test(updated)) {
     updated = updated.replace(/plugins\s*:\s*\[/, "plugins: [onpage(), ");
   }
   if (!dryRun) {
     writeFileSync(full, updated);
   }
-  return { action: "updated", file, note: "Added onpage/vite plugin." };
+  return { action: "updated", file, note: "Added @onppage/onpage/vite plugin." };
 }
 
 function patchNextConfig(
@@ -196,10 +196,10 @@ function patchNextConfig(
 ): InitChange {
   const full = path.join(root, file);
   const current = readFileSync(full, "utf8");
-  if (current.includes("onpage/next")) {
-    return { action: "skipped", file, note: "Already imports onpage/next." };
+  if (current.includes("@onppage/onpage/next")) {
+    return { action: "skipped", file, note: "Already imports @onppage/onpage/next." };
   }
-  const updated = `import { withOnpage } from "onpage/next";\n${current.replace(
+  const updated = `import { withOnpage } from "@onppage/onpage/next";\n${current.replace(
     /export default\s+([^;\n]+)/,
     "export default withOnpage($1)"
   )}`;
@@ -233,7 +233,7 @@ export function initProject(
       changes.push(patchNextConfig(root, file, dryRun));
     }
     nextSteps.push(
-      'Mount <Onpage /> from "onpage" in your root layout in dev.'
+      'Mount <Onpage /> from "@onppage/onpage" in your root layout in dev.'
     );
   } else if (framework === "astro") {
     const file = findFile(root, [
@@ -244,7 +244,7 @@ export function initProject(
     if (file) {
       changes.push(patchAstroConfig(root, file, dryRun));
     }
-    nextSteps.push("onpage/astro injects the dev toolbar automatically.");
+    nextSteps.push("@onppage/onpage/astro injects the dev toolbar automatically.");
   } else if (framework === "vite") {
     const file = findFile(root, [
       "vite.config.ts",
@@ -255,7 +255,7 @@ export function initProject(
       changes.push(patchViteConfig(root, file, dryRun));
     }
     nextSteps.push(
-      'Add remarkOnpage from "onpage/remark" to your MDX pipeline.'
+      'Add remarkOnpage from "@onppage/onpage/remark" to your MDX pipeline.'
     );
   } else if (framework === "fumadocs") {
     const file = findFile(root, ["source.config.ts", "source.config.mjs"]);

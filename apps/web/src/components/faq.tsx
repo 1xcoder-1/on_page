@@ -41,8 +41,8 @@ const FAQS: { answer: ReactNode; question: string }[] = [
     answer: (
       <>
         Yes. Astro and other Vite apps use the same local server through{" "}
-        <code className={INLINE_CODE}>onpage/astro</code> and{" "}
-        <code className={INLINE_CODE}>onpage/vite</code>.
+        <code className={INLINE_CODE}>@onppage/onpage/astro</code> and{" "}
+        <code className={INLINE_CODE}>@onppage/onpage/vite</code>.
       </>
     ),
   },

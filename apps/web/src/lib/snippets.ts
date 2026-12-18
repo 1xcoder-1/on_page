@@ -1,13 +1,13 @@
 export const NEXT_CONFIG = `import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import { withOnpage } from "onpage/next";
+import { withOnpage } from "@onppage/onpage/next";
 
 const nextConfig: NextConfig = {};
 
 const withMDX = createMDX({
   options: {
     remarkPlugins: [
-      ...(process.env.NODE_ENV === "development" ? ["onpage/remark"] : []),
+      ...(process.env.NODE_ENV === "development" ? ["@onppage/onpage/remark"] : []),
     ],
   },
 });
@@ -15,14 +15,14 @@ const withMDX = createMDX({
 export default withOnpage(withMDX(nextConfig));`;
 export const OPTIONS = `import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import { withOnpage } from "onpage/next";
+import { withOnpage } from "@onppage/onpage/next";
 
 const nextConfig: NextConfig = {};
 
 const withMDX = createMDX({
   options: {
     remarkPlugins: [
-      ...(process.env.NODE_ENV === "development" ? ["onpage/remark"] : []),
+      ...(process.env.NODE_ENV === "development" ? ["@onppage/onpage/remark"] : []),
     ],
   },
 });
@@ -33,7 +33,7 @@ export default withOnpage(withMDX(nextConfig), {
   smartypants: { dashes: false },
 });`;
 export const LAYOUT = `import type { ReactNode } from "react";
-import { Onpage } from "onpage";
+import { Onpage } from "@onppage/onpage";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -47,14 +47,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }`;
 export const ASTRO_CONFIG = `import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
-import onpage from "onpage/astro";
+import onpage from "@onppage/onpage/astro";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
   integrations: [onpage(), mdx(), react()],
 });`;
 export const ASTRO_LAYOUT = `---
-import { Onpage } from "onpage";
+import { Onpage } from "@onppage/onpage";
 ---
 
 <html lang="en">
@@ -65,8 +65,8 @@ import { Onpage } from "onpage";
 </html>`;
 export const REACT_CONFIG = `import mdx from "@mdx-js/rollup";
 import react from "@vitejs/plugin-react";
-import remarkOnpage from "onpage/remark";
-import onpage from "onpage/vite";
+import remarkOnpage from "@onppage/onpage/remark";
+import onpage from "@onppage/onpage/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig(({ command }) => ({
@@ -81,7 +81,7 @@ export default defineConfig(({ command }) => ({
     react(),
   ],
 }));`;
-export const REACT_APP = `import { Onpage } from "onpage";
+export const REACT_APP = `import { Onpage } from "@onppage/onpage";
 import Content from "./content.mdx";
 
 export function App() {

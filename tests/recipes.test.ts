@@ -25,31 +25,31 @@ describe("onpage init CLI", () => {
       {
         expected: "astro",
         file: "astro.config.mjs",
-        needle: "onpage/astro",
+        needle: "@onppage/onpage/astro",
         raw: "export default { integrations: [] };\n",
       },
       {
         expected: "vite",
         file: "vite.config.ts",
-        needle: "onpage/vite",
+        needle: "@onppage/onpage/vite",
         raw: "export default { plugins: [] };\n",
       },
       {
         expected: "fumadocs",
         file: "source.config.ts",
-        needle: "onpage/remark",
+        needle: "@onppage/onpage/remark",
         raw: "export default { mdxOptions: { remarkPlugins: [] } };\n",
       },
       {
         expected: "content-collections",
         file: "content-collections.ts",
-        needle: "onpage/remark",
+        needle: "@onppage/onpage/remark",
         raw: "export default { remarkPlugins: [] };\n",
       },
       {
         expected: "velite",
         file: "velite.config.ts",
-        needle: "onpage/remark",
+        needle: "@onppage/onpage/remark",
         raw: "export default { markdown: { remarkPlugins: [] } };\n",
       },
     ] as const;

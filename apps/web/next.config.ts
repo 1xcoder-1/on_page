@@ -4,7 +4,7 @@ import createMDX from "@next/mdx";
 import pierreDarkVibrant from "@pierre/theme/pierre-dark-vibrant";
 import pierreLightVibrant from "@pierre/theme/pierre-light-vibrant";
 import type { NextConfig } from "next";
-import { withOnpage } from "onpage/next";
+import { withOnpage } from "@onppage/onpage/next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
@@ -38,7 +38,7 @@ const withMDX = createMDX({
     remarkPlugins: [
       ["remark-smartypants", { dashes: false }],
       "remark-gfm",
-      "onpage/remark",
+      "@onppage/onpage/remark",
     ],
   },
 });

@@ -216,7 +216,7 @@ describe("sidecar", () => {
     expect(served.status).toBe(200);
     expect(Buffer.from(await served.arrayBuffer()).equals(PNG)).toBe(true);
     expect((await call(body.url.replace(".png", ".txt"))).status).toBe(404);
-    expect((await call("/uploads/.cache/onpage/token")).status).toBe(404);
+    expect((await call("/uploads/.cache/@onppage/onpage/token")).status).toBe(404);
 
     const anonymous = await fetch(`${url}${body.url}`);
     expect(anonymous.status).toBe(200);

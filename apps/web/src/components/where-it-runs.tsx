@@ -34,7 +34,7 @@ export function WhereItRuns({ children }: { children?: ReactNode }) {
                     next dev
                   </div>
                   <div className="mt-0.5 truncate text-micro text-(--sheet-muted-foreground)">
-                    onpage/next
+                    @onppage/onpage/next
                   </div>
                 </div>
                 <ArrowRight

@@ -1,10 +1,10 @@
 # Fumadocs Recipe
 
-1. Add `onpage/remark` to `source.config.ts`:
+1. Add `@onppage/onpage/remark` to `source.config.ts`:
 
 ```ts
 import { defineConfig } from "fumadocs-mdx/config";
-import remarkOnpage from "onpage/remark";
+import remarkOnpage from "@onppage/onpage/remark";
 
 export default defineConfig({
   mdxOptions: {
@@ -17,7 +17,7 @@ export default defineConfig({
 
 ```js
 import { createMDX } from "fumadocs-mdx/next";
-import { withOnpage } from "onpage/next";
+import { withOnpage } from "@onppage/onpage/next";
 
 const withMDX = createMDX();
 

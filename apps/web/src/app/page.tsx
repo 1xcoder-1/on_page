@@ -1,4 +1,4 @@
-import { Onpage } from "onpage";
+import { Onpage } from "@onppage/onpage";
 import { Comparison } from "@/components/comparison";
 import { Faq } from "@/components/faq";
 import { FinePointer } from "@/components/fine-pointer";

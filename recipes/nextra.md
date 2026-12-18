@@ -1,11 +1,11 @@
 # Nextra Recipe
 
-1. Wrap `next.config.mjs` with `withOnpage` and add `onpage/remark` to `mdxOptions.remarkPlugins`:
+1. Wrap `next.config.mjs` with `withOnpage` and add `@onppage/onpage/remark` to `mdxOptions.remarkPlugins`:
 
 ```js
 import nextra from "nextra";
-import { withOnpage } from "onpage/next";
-import remarkOnpage from "onpage/remark";
+import { withOnpage } from "@onppage/onpage/next";
+import remarkOnpage from "@onppage/onpage/remark";
 
 const withNextra = nextra({
   mdxOptions: {
@@ -19,7 +19,7 @@ export default withOnpage(withNextra({}));
 2. Mount `<Onpage />` in `app/layout.tsx` during development:
 
 ```tsx
-import { Onpage } from "onpage";
+import { Onpage } from "@onppage/onpage";
 
 export default function RootLayout({
   children,

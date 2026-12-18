@@ -13,7 +13,7 @@ export const AGENT_PROMPT_INTRO =
 
 export const AGENT_PROMPT_STEPS = [
   "Install `onpage` as a dev dependency with the package manager this project uses.",
-  'In the Next.js config, add `"onpage/remark"` as the last remark plugin of the `@next/mdx` setup, only when `process.env.NODE_ENV === "development"`, and wrap the exported config with `withOnpage` from `onpage/next`: `export default withOnpage(withMDX(nextConfig))`.',
+  'In the Next.js config, add `"@onppage/onpage/remark"` as the last remark plugin of the `@next/mdx` setup, only when `process.env.NODE_ENV === "development"`, and wrap the exported config with `withOnpage` from `@onppage/onpage/next`: `export default withOnpage(withMDX(nextConfig))`.',
   'In the root layout, render `<Onpage />` from `onpage` in development only: `{process.env.NODE_ENV === "development" && <Onpage />}`.',
   "If the site uses `remark-smartypants`, pass the same settings as `smartypants` in the second argument of `withOnpage`.",
 ];
@@ -30,7 +30,7 @@ export const AGENT_PROMPT = [
 ].join("\n");
 
 const SETUP_LEAD =
-  "Add `onpage/remark` after your other remark plugins, then wrap your Next.js config with `withOnpage`.";
+  "Add `@onppage/onpage/remark` after your other remark plugins, then wrap your Next.js config with `withOnpage`.";
 
 const LAYOUT_LEAD =
   "Then add the `<Onpage />` component to your root layout. Onpage only runs in development, so nothing changes in production.";
@@ -39,16 +39,16 @@ const OPTIONS_LEAD =
   "To change how it works, pass options as the second argument to `withOnpage`.";
 
 const ASTRO_LEAD =
-  "Add the integration before `@astrojs/mdx` and `@astrojs/react`. It adds `onpage/remark` and starts the local server while `astro dev` runs.";
+  "Add the integration before `@astrojs/mdx` and `@astrojs/react`. It adds `@onppage/onpage/remark` and starts the local server while `astro dev` runs.";
 
 const ASTRO_LAYOUT_LEAD =
   "Then render `<Onpage />` in your layout as a React island.";
 
 const VITE_LEAD =
-  "Add `onpage/vite` to a Vite app and give your MDX plugin `onpage/remark` in development. It starts the local server while `vite dev` runs. React 19 or later.";
+  "Add `@onppage/onpage/vite` to a Vite app and give your MDX plugin `@onppage/onpage/remark` in development. It starts the local server while `vite dev` runs. React 19 or later.";
 
 const VITE_APP_LEAD =
-  "Then render `<Onpage />` once, anywhere in the app, in development. Other Vite frameworks can use `onpage/vite` as a plugin and add `onpage/remark` themselves.";
+  "Then render `<Onpage />` once, anywhere in the app, in development. Other Vite frameworks can use `@onppage/onpage/vite` as a plugin and add `@onppage/onpage/remark` themselves.";
 
 export const SETUP = [
   {
