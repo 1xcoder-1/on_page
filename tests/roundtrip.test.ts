@@ -14,7 +14,7 @@ import type { Templates } from "../src/client/templates";
 import { blockType, detectStyle, parseMdx } from "../src/shared/markdown";
 import { splitRuns } from "../src/shared/runs";
 
-const REPOS = ["../jakub.kr/src/app", "../interfaces/src/app"].map((dir) =>
+const REPOS = ["../interfaces/src/app"].map((dir) =>
   path.resolve(import.meta.dirname, "..", dir)
 );
 
