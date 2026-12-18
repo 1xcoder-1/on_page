@@ -74,8 +74,6 @@ import { Onpage } from "onpage";
 
 The integration adds `onpage/remark` to your Markdown pipeline. Other Vite frameworks can use `onpage/vite` as a plugin and add `onpage/remark` themselves.
 
-Options, shortcuts and a live demo are available at [onpage.jakub.kr](https://onpage.jakub.kr).
-
 ## Other MDX pipelines
 
 Any Next.js MDX pipeline that accepts remark plugins works with `withOnpage` in `next.config.ts` and `onpage/remark` in its MDX config:

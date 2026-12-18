@@ -26,7 +26,7 @@ All commands run from the repo root (pnpm workspace):
 - `pnpm lint` — Oxlint for JavaScript and TypeScript; `pnpm check` also enforces Biome formatting, assists and CSS/JSON rules
 - `pnpm fix` — Oxlint safe fixes followed by Biome formatting and assists; `pnpm format` formats only
 - `pnpm typecheck` — checks library and test types, builds the library, then generates and checks site route types
-- `pnpm test` — the Vitest suite in `tests/`. `roundtrip.test.ts` also runs over every `content.mdx` in `../jakub.kr` and `../interfaces` when those checkouts exist, and skips that part when they don't, as in CI.
+- `pnpm test` — the Vitest suite in `tests/`. `roundtrip.test.ts` also runs over every `content.mdx` in `../interfaces` when that checkout exists, and skips that part when it doesn't, as in CI.
 
 Biome is pinned to the version `ultracite` targets; a newer Biome rejects its preset. Lint warnings and unused Oxlint suppressions fail checks. Type-aware Oxlint is disabled; `pnpm typecheck` checks types separately.
 
@@ -43,6 +43,6 @@ pnpm workspace with the library at the root and the landing page beside it:
 - `src/server/` — the sidecar: a localhost HTTP server on a port derived from the project path. Reads files, applies edits that must still match the text they replace, keeps undo history. Only touches `.md`/`.mdx` inside the project, only accepts localhost origins and the token.
 - `src/client/` — `<Onpage />`. The UI lives in a shadow root (`chrome.tsx`). Clicking a block hides the rendered run of text blocks around it and mounts a Tiptap editor in its place (`run.ts`), rendered with elements cloned from the page (`editor.ts`). `parse-run.ts` and `serialize-run.ts` turn mdast into ProseMirror and back; blocks whose content didn't change are written back byte for byte.
 - `src/shared/` — markdown parsing, block classification, serialization and ops, used by both sides and the tests.
-- `apps/web` — the landing page at onpage.jakub.kr. Next 16 with the CSS setup from jakub.kr. Its copy is `src/app/content.mdx`, and the page runs onpage on itself in development.
+- `apps/web` — the landing page. Next 16. Its copy is `src/app/content.mdx`, and the page runs onpage on itself in development.
 
 The rendered blocks are hidden, never edited: React owns that DOM, and typing into it breaks the next Fast Refresh. Keep that invariant.
