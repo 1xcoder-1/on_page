@@ -3,7 +3,7 @@
 An easy way to edit MDX directly on your page.
 
 ```sh
-npm install -D onpage
+npm install -D @onppage/onpage
 ```
 
 Add `onpage/remark` after your other remark plugins and wrap your config.
