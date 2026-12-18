@@ -1,0 +1,12 @@
+@layer utilities {
+  .border-overlay {
+    outline: 1px solid rgba(0, 0, 0, 0.1);
+    outline-offset: -1px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .border-overlay {
+      outline-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
